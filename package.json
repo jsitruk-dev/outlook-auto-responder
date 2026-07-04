@@ -1,0 +1,36 @@
+{
+  "name": "outlook-auto-responder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "24/7 service that watches Microsoft 365 inboxes and auto-responds to incoming mail with Claude, behind guardrails.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "smoke:graph": "tsx src/scripts/smoke-graph.ts",
+    "subs:create": "tsx src/scripts/subs.ts create",
+    "subs:list": "tsx src/scripts/subs.ts list",
+    "subs:delete": "tsx src/scripts/subs.ts delete"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.109.1",
+    "@azure/identity": "^4.5.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "isomorphic-fetch": "^3.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/isomorphic-fetch": "^0.0.39",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
